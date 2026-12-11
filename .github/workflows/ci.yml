@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  demo:
+    name: demo smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Start demo
+        run: |
+          PORT=8080 node src/server.js > server.log 2>&1 &
+          echo $! > server.pid
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/api/health > /dev/null; then break; fi
+            sleep 1
+          done
+      - name: Check endpoints
+        run: |
+          curl -fsS http://127.0.0.1:8080/api/health
+          curl -fsS http://127.0.0.1:8080/api/overview | grep -q '"onts":300'
+          curl -fsS http://127.0.0.1:8080/api/olts | grep -q '"total":8'
+          curl -fsS http://127.0.0.1:8080/api/duplicates | grep -q '"totalGroups":4'
+          curl -fsS http://127.0.0.1:8080/ | grep -q 'PON-OPS'
+      - name: Stop demo
+        if: always()
+        run: |
+          if [ -f server.pid ]; then kill "$(cat server.pid)" || true; fi
+          cat server.log || true
+
+  docker:
+    name: docker build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t pon-ops .
+      - name: Run container
+        run: |
+          docker run -d --name pon-ops -p 8080:8080 pon-ops
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/api/health > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8080/api/health
+          curl -fsS http://127.0.0.1:8080/api/overview | grep -q '"onts":300'
+      - name: Cleanup
+        if: always()
+        run: |
+          docker logs pon-ops || true
+          docker rm -f pon-ops || true

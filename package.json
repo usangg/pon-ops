@@ -1,0 +1,22 @@
+{
+  "name": "pon-ops",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PON-OPS — read-only demo operator panel for GPON/EPON networks",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "demo": "cross-env DEMO=1 PORT=8080 node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3"
+  }
+}

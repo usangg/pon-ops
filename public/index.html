@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PON-OPS — операторская панель GPON/EPON (демо)</title>
+  <meta name="description" content="PON-OPS — read-only демо операторской панели для GPON/EPON: 8 OLT, 40 PON-портов, 300 ONT и 10 районов на синтетических данных.">
+  <meta name="theme-color" content="#05070a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236ef2c0'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='20' font-weight='700' text-anchor='middle' fill='%2304120c'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#/overview" aria-label="PON-OPS — на главную">
+        <span class="brand-mark">P</span>
+        <span class="brand-text">
+          <b>PON-OPS</b>
+          <small>read-only demo</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Разделы">
+        <a href="#/overview" data-view="overview"><span class="nav-ico" data-icon="overview"></span>Обзор</a>
+        <a href="#/olts" data-view="olts"><span class="nav-ico" data-icon="olt"></span>OLT</a>
+        <a href="#/onts" data-view="onts"><span class="nav-ico" data-icon="ont"></span>ONT</a>
+        <a href="#/ports" data-view="ports"><span class="nav-ico" data-icon="ports"></span>PON-порты</a>
+        <a href="#/mac" data-view="mac"><span class="nav-ico" data-icon="mac"></span>MAC-поиск</a>
+        <a href="#/offline" data-view="offline"><span class="nav-ico" data-icon="offline"></span>Офлайн</a>
+        <a href="#/duplicates" data-view="duplicates"><span class="nav-ico" data-icon="duplicates"></span>Дубли SN</a>
+        <a href="#/stats" data-view="stats"><span class="nav-ico" data-icon="stats"></span>Статистика</a>
+      </nav>
+
+      <div class="side-card">
+        <span class="pill pill-mint"><i></i> read-only</span>
+        <p>8 OLT · 40 PON · 300 ONT</p>
+        <small>Синтетическая сеть. Никаких запросов к реальным OLT и биллингу.</small>
+      </div>
+
+      <div class="side-foot">
+        <span>PON-OPS v0.1</span>
+        <span>demo</span>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="crumbs">
+          <span>PON-OPS</span>
+          <i>/</i>
+          <b id="viewTitle">Обзор</b>
+        </div>
+        <div class="top-actions">
+          <div class="search" id="searchBox">
+            <span class="search-ico" data-icon="search"></span>
+            <input id="globalSearch" type="search" placeholder="SN, адрес, MAC, порт…" autocomplete="off" aria-label="Глобальный поиск">
+            <kbd>Enter</kbd>
+            <div class="search-pop" id="searchPop" hidden></div>
+          </div>
+          <span class="live-pill" id="livePill"><i></i><span id="liveText">demo</span></span>
+        </div>
+      </header>
+
+      <main class="view" id="view" aria-live="polite"></main>
+
+      <footer class="footer">
+        <span>PON-OPS · read-only demo</span>
+        <span>Данные синтетические · <a href="#/stats">статистика</a> · <a href="#/offline">офлайн-карта</a></span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="drawer" hidden aria-label="Детали"></aside>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
